@@ -1,5 +1,7 @@
 package com.example;
 
+import java.time.LocalDate;
+import java.time.Month;
 import java.util.Arrays;
 import java.util.List;
 
@@ -22,5 +24,29 @@ public class App {
     	 * pero si se puede modificar los elementos, porque de lo contrario seria inmutable*/
     	
     	//numerosEnteros.add(6);
+    	
+    	/*Ejemplo de creacion de lista de (coleccion) utilizando el metodo add(), que es
+    	 * polimorfico, para agregar elementos a la lista*/
+    	
+    	List<Persona> personas = null;
+    	
+    	Persona persona1 = Persona.builder()
+    			.nombre("Douglas")
+    			.primerApellido("Tayron")
+    			.segundoApellido("Gonzales")
+    			.fechaDeNacimiento(LocalDate.of(1995, Month.JANUARY, 20))
+    			.genero(Genero.HOMBRE)
+    			.build();
+    	
+    	personas.add(persona1);
     }
 }
+
+
+
+
+
+
+
+
+
