@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.time.Month;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Iterator;
 import java.util.List;
 
 
@@ -35,7 +36,7 @@ public class App {
     	
     	personas.add(
     	  Persona.builder()
-    			.nombre("Douglas")
+    			.nombre("Duglas")
     			.primerApellido("Tayron")
     			.segundoApellido("Gonzales")
     			.fechaDeNacimiento(LocalDate.of(1995, Month.JANUARY, 20))
@@ -79,6 +80,71 @@ public class App {
     	
     	
     	System.out.println(personas);
+    	
+    	/* Taversing collections
+    	 * 
+    	 * En primer lugar:
+    	 * 
+    	 * https://docs.oracle.com/javase/tutorial/collections/interfaces/collection.html
+    	 * 
+    	 * En segundo lugar:
+    	 * 
+    	 * ver el documento Arrays, Generics and collection framework
+    	 * 
+    	 * Existen 3 formas de recorrer una coleccion, de las cuales solamente una 
+    	 * permite eliminar elementos de una coleccion a la vez que se recorre:
+    	 * 
+    	 * 1: Utilizando un iterador, es decir, interfaz Iterator<E>, que es la unica
+    	 * forma de eliminar un elemento de la coleccion a la misma vez que se recorre.
+    	 * 
+    	 * 2: Utilizando una sentencia for mejorada
+    	 * 
+    	 * 3: (La variante sugerida, la mejor) Utilizando operaciones de agregado, es decir:
+    	 * Programacion funcional, metodos de la clase stream, metodos por referencia
+    	 * y operaciones lambda*/
+    	
+    	
+    	/* Variante 1: de recorrer/iterar sobre una coleccion, es decir, utilizando un
+    	 * iterator, a modo de ejemplo, vamos a recorrer la coleccion de persona y
+    	 * eliminar las personas del genero HOMBRE */
+    	
+    	System.out.println("--------Listado original de personas--------");
+    	System.out.println(personas);
+    	
+//    	Iterator<Persona> it = personas.iterator();
+//    	
+//    	while (it.hasNext()) {
+//    		if (it.next().genero().equals(Genero.HOMBRE)) {
+//    			it.remove();
+//    		}
+//    	}
+    	
+    	
+//    	System.out.println("---Listado resultante luego de eliminar las personas del genero HOMBRE---");
+//    	System.out.println(personas);
+    	
+    	/*Ejercicio #1 
+    	 * Utilizando un iterator, eliminar un listado de personas, aquella que sean
+    	 * del genero HOMBRE y el nombre tenga mas 6 caracteres
+    	 * 
+    	 * para la solucion hacer un commit del estado actual, y posteriormente
+    	 * eliminar o comentar el codigo del uso del iterador anterior, para tener la lista
+    	 * de personas original */
+    	
+    	System.out.println("---Listado resultante luego de eliminar las personas del genero hombre"
+				+ " y que cuyo nombre tengan mas de 6 caracteres---");
+    	
+    	Iterator<Persona> it = personas.iterator();
+    	
+    		while (it.hasNext()) {
+    			Persona p = it.next();
+    			
+    			if (p.genero().equals(Genero.HOMBRE) && p.nombre().length() == 6) {
+    				it.remove();
+    		
+    			}
+    		}
+    		System.out.println(personas);
     }
 }
 
