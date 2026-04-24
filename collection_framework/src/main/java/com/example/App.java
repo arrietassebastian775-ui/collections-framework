@@ -2,8 +2,10 @@ package com.example;
 
 import java.time.LocalDate;
 import java.time.Month;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+
 
 /**
  * El framework de colecciones:
@@ -28,7 +30,8 @@ public class App {
     	/*Ejemplo de creacion de lista de (coleccion) utilizando el metodo add(), que es
     	 * polimorfico, para agregar elementos a la lista*/
     	
-    	List<Persona> personas = null;
+    	// var realmente es List<Persona>
+    	var personas = new ArrayList<Persona>();
     	
     	Persona persona1 = Persona.builder()
     			.nombre("Douglas")
@@ -38,7 +41,49 @@ public class App {
     			.genero(Genero.HOMBRE)
     			.build();
     	
+    	Persona persona2 = Persona.builder()
+    			.nombre("Carolina")
+    			.primerApellido("Garzon")
+    			.segundoApellido("Becerra")
+    			.fechaDeNacimiento(LocalDate.of(2000, Month.OCTOBER, 10))
+    			.genero(Genero.MUJER)
+    			.build();
+    	
+    	Persona persona3 = Persona.builder()
+    			.nombre("Maria")
+    			.primerApellido("Garzon")
+    			.segundoApellido("Gonzales")
+    			.fechaDeNacimiento(LocalDate.of(2005, Month.DECEMBER, 14))
+    			.genero(Genero.MUJER)
+    			.build();
+    	
+    	Persona persona4 = Persona.builder()
+    			.nombre("Jeronimo")
+    			.primerApellido("Arenal")
+    			.segundoApellido("Gomez")
+    			.fechaDeNacimiento(LocalDate.of(1989, Month.MAY, 22))
+    			.genero(Genero.HOMBRE)
+    			.build();
+    	
     	personas.add(persona1);
+    	personas.add(persona2);
+    	personas.add(persona3);
+    	personas.add(persona4);
+    	
+    	/*En lugar de invocar el metodo add 4 veces como se ha mostrado anteriormente, se 
+    	 * podria y es preferible agregar elementos a la lista de personas de la forma
+    	 * siguiente */
+    	
+    	personas = (ArrayList<Persona>) Arrays.asList(persona1, persona2, persona3, persona4);
+    	
+    	
+    	/*Si la lista de personas apunta a null, entonces no podemos agregar elementos persona
+    	 * a dicha lista, porque no hemos reservado memoria para la lista de personas
+    	 * 
+    	 * ¿y, como se reserva memoria para la lista de persona?
+    	 * 
+    	 * Utilizando el constructor de alguna de las clases que implementa la interfaz
+    	 * List*/
     }
 }
 
