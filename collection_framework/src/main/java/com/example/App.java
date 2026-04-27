@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Iterator;
 import java.util.List;
+import java.util.OptionalDouble;
 import java.util.function.Predicate;
 import java.util.stream.Stream;
 
@@ -259,16 +260,28 @@ public class App {
     		//effectively final implica que se le ha asignado un valor y posteriormente no
     		//se la ha asignado otro
     		
-    		int x = 7;
+    		//int x = 7;
     		
-    		personas.stream().filter(p -> {
-    			
-    			int y = 2;
-    			
-    			y += x;
-    			
-    		return p.genero().equals(Genero.MUJER);
-    	});
+    		
+    		//En el codigo siguiente, el metodo average() de la clase stream devuelve un 
+    		//opcional, ¿que es el tipo opcional?
+    		// es un tipo de datos que surgio posteriormente a java 8, y es para proteger
+    		//el codigo del peligroso NullPointerExpert, porque el opcional hay que verlo 
+    		//como una caja donde puede venir el valor esperado o un null, y no habria 
+    		//problema porque podemos comprobar que hay en la cajita antes de extraer el valor
+    		
+    		OptionalDouble optionalDeSalarioPromedio = personas.stream()
+    			.filter(p -> p.genero().equals(Genero.MUJER))
+    			.mapToDouble(p -> p.salario())
+    			.average();
+    		
+    		double salarioMedio = 0.0;
+    		
+    		//Del optional de salario podemos extraer
+    		
+    		if (optionalDeSalarioPromedio.isPresent()) {
+    			salarioMedio = optionalDeSalarioPromedio.getAsDouble();
+    		}
     }
 }
 
