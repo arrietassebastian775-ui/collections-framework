@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Iterator;
 import java.util.List;
+import java.util.function.Predicate;
 import java.util.stream.Stream;
 
 
@@ -201,7 +202,36 @@ public class App {
 //    		
 //    		personas.stream().filter(filtro);
     		
-    		personas.stream().filter(new Filtro());
+    		//personas.stream().filter(new Filtro());
+    		
+    		/* El codigo hasta este momento se consideraria una total exageracion, tener que
+    		 * crear una clase externa solamente para implementar la interfaz funcional predicate.
+    		 * 
+    		 * Por lo cual un enfoque mas eficiente seria crear una clase en el mismo sitio donde 
+    		 * se va a instanciar el objeto, es decir, juan palomo yo lo guiso yo me lo como, y 
+    		 * aqui entan las clase anonimas
+    		 * 
+    		 * ¿que es una clase anonima?
+    		 * 
+    		 * Es , en primer lugar, una clase que no tiene nombre, por lo cual una vez que se declara
+    		 * no podria ser utilizada para distanciar un objeto, es decir, una clase anonima es una 
+    		 * expresion que vista con buenos ojos parece una clase, pero no tiene nombre
+    		 * 
+    		 * Se puede utilizar una clase anonima para instanciar un objeto a partir de una 
+    		 * interfaz, pero tambien a partir de una clase abstracta
+    		 * 
+    		 * */
+    		
+    		personas.stream().filter(new Predicate<Persona>() {
+
+				@Override
+				public boolean test(Persona persona) {
+					// TODO Auto-generated method stub
+					return persona.genero().equals(Genero.MUJER);
+				}
+    			
+    		
+			});
     		
     }
 }
