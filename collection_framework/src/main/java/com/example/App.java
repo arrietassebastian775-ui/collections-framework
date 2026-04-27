@@ -282,6 +282,56 @@ public class App {
     		if (optionalDeSalarioPromedio.isPresent()) {
     			salarioMedio = optionalDeSalarioPromedio.getAsDouble();
     		}
+    		
+    		// Otra variante de extraer el promedio del opcional de salario medio
+    		
+    		double SalarioPromedio = personas.stream()
+    				.filter(p -> p.genero().equals(Genero.MUJER))
+    				.mapToDouble(p -> p.salario())
+    				.average().orElse(0);
+    		
+    		/*Metodo por referencia
+    		 * 
+    		 * si la expresion lambda lo unico que va a hacer es invocar al metodo
+    		 * que realiza el trabajp, es mas eficiente pasar por referencia, la direccion 
+    		 * de dicho metodo para que realice el trabajo
+    		 * 
+    		 * por ejemplo, en el metodo mapToDouble, la expresion lambda lo unico que hace
+    		 * es invocar al metodo que recupera el salario, en este caso, en lugar de utilizar
+    		 * una lambda es mas eficiente pasar por referencia el propio metodo que
+    		 * recupera el salario.*/
+    		
+    		double salarioPromedio2 = personas.stream()
+    				.filter(p -> p.genero().equals(Genero.MUJER))
+    				.mapToDouble(Persona::salario)
+    				.average().orElse(0);
+    		
+    		/*¿La siguiente seria una expresion lambda valida?
+    		 * 
+    		 * () ->
+    		 * 
+    		 * Rta. SI
+    		 * 
+    		 * void imprimir() {
+    		 * 
+    		 * 		System.out.println("Hola");
+    		 * 
+    		 * }
+    		 * */
+    		
+    		/*Hasta el momento hemos creado colecciones list, en este caso, asignando memoria
+    		 * a traves de los constructores de las clases que implementan la interfaz, para 
+    		 * posteriormente utilizar el metodo add(), y tambien a partir de un array que 
+    		 * daria como resultado una coleccion de tamaño fijo
+    		 * 
+    		 * ¿Como crear una coleccion inmutable, es decir, que no se pueda modificar, ni agregar
+    		 * ni eliminarelementos, ni modificarlos?
+    		 * 
+    		 * */
+    		
+    		List<String> listaInmutable = List.of("Jeronimo", "Duglas", "Carolina");
+    		
+    		
     }
 }
 
