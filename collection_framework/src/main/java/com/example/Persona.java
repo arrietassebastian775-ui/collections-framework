@@ -10,6 +10,10 @@ public record Persona(
 		String primerApellido,
 		String segundoApellido,
 		LocalDate fechaDeNacimiento,
-		Genero genero){
+		Genero genero,
+		double salario 
+		
+		
+		){
 
 }

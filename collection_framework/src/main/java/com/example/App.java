@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Iterator;
 import java.util.List;
+import java.util.stream.Stream;
 
 
 /**
@@ -41,6 +42,7 @@ public class App {
     			.segundoApellido("Gonzales")
     			.fechaDeNacimiento(LocalDate.of(1995, Month.JANUARY, 20))
     			.genero(Genero.HOMBRE)
+    			.salario(3500.50)
     			.build()
     		);
     	
@@ -51,6 +53,7 @@ public class App {
     			.segundoApellido("Becerra")
     			.fechaDeNacimiento(LocalDate.of(2000, Month.OCTOBER, 10))
     			.genero(Genero.MUJER)
+    			.salario(3600.45)
     			.build()
     		);
     	
@@ -61,6 +64,7 @@ public class App {
     			.segundoApellido("Gonzales")
     			.fechaDeNacimiento(LocalDate.of(2005, Month.DECEMBER, 14))
     			.genero(Genero.MUJER)
+    			.salario(3650.30)
     			.build()
     		);
     	
@@ -71,6 +75,7 @@ public class App {
     			.segundoApellido("Gomez")
     			.fechaDeNacimiento(LocalDate.of(1989, Month.MAY, 22))
     			.genero(Genero.HOMBRE)
+    			.salario(4200.25)
     			.build()
     		);
     	
@@ -101,7 +106,7 @@ public class App {
     	 * 
     	 * 3: (La variante sugerida, la mejor) Utilizando operaciones de agregado, es decir:
     	 * Programacion funcional, metodos de la clase stream, metodos por referencia
-    	 * y operaciones lambda*/
+    	 * y expresiones lambda*/
     	
     	
     	/* Variante 1: de recorrer/iterar sobre una coleccion, es decir, utilizando un
@@ -145,6 +150,59 @@ public class App {
     			}
     		}
     		System.out.println(personas);
+    		
+    		//variable #2
+    		/* de Iterar o recorrer una coleccion, utilizando una sentencia for mejorada
+    		 * 
+    		 * A modo de ejemplo, intentemos recorrer la lista de personas y eliminar las
+    		 * personas del genero mujer, para comprobar que no es posinble eliminar
+    		 * un elemento de la coleccion mientras se recorre utilizando un for mejorado*/
+    		
+//    		for (var p: personas) {
+//    			
+//    			if(p.genero().equals(Genero.MUJER))
+//    				personas.remove(p);
+//    		}
+    		
+    		
+    		
+    		
+    		/*OPERACONES DE AGREGADO PARA RECORRER LAS COLECCIONES
+    		 * 
+    		 * https://docs.oracle.com/javase/tutorial/collections/interfaces/collection.html
+    		 * 
+    		 * Ejemplo: Calcular el salario promedio de las personas del genero
+    		 * 
+    		 * Las operaciones de agregado implican conevertir la coleccion en un flujo
+    		 * (stream) de elementos qque a circular por una tuberia imaginaria o pipeline,
+    		 * por tuberia o pipelinese entiende una secuencia de metodos de la clase stream, 
+    		 * es decir, una secuencia de operaciones de agregado, es decir, metodos que para 
+    		 * obtener un resultado agrupan elementos del flujo.
+    		 * 
+    		 * Una tuberia o pipeline, tiene un origen que puede un array, un a coleccion, un socket,
+    		 * un fichero, una consultade base de datos, etc, tambien la tuberia tiene una o
+    		 * muchas operaciones intermedias y una SOLA operacion terminal.
+    		 * 
+    		 * Lo primero es utilizar el metodo stream, que tambien podria ser parallelstream(),
+    		 * para convertir la coleccion en un flujo de elementos del mismo tipo de la coleccion 
+    		 * 
+    		 * A  partir de tener un flujo de elementos entran a funcionar los metodos de la clase
+    		 * stream, operaciones intermedias, como podria ser el metodo filter, para permitir que 
+    		 * solamente circule al proximo nivel de la tuberia las personas del genero mujer
+    		 * 
+    		 * Predicate es una interfaz funcional, es decir, un tipo de interfaz que puede tener
+    		 * metodos por defecto, que tienen, cuerpo, metodos estaticos, etcc...  pero SOLAMENTE
+    		 * un METOD ABSTRACTO. Un predicate es una condicion que tiene que cumplir un elemento
+    		 * que circula por la tuberia o pipeline.*/
+    		
+    		//Stream<Persona> flujoDePersona = personas.stream();
+    		
+//    		Filtro filtro = new Filtro();
+//    		
+//    		personas.stream().filter(filtro);
+    		
+    		personas.stream().filter(new Filtro());
+    		
     }
 }
 
