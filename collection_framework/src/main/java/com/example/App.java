@@ -9,6 +9,8 @@ import java.util.List;
 import java.util.function.Predicate;
 import java.util.stream.Stream;
 
+import jdk.incubator.vector.VectorOperators.Test;
+
 
 /**
  * El framework de colecciones:
@@ -228,11 +230,45 @@ public class App {
 				public boolean test(Persona persona) {
 					// TODO Auto-generated method stub
 					return persona.genero().equals(Genero.MUJER);
-				}
-    			
-    		
+				}    		
 			});
+    		/*El uso de la clase anonima, o mejor dicho, la expresion de clase anonima es mucho mejor que
+    		 * implementacion que la clase filtro, pero todavi continua siendo una exageracion, si no se
+    		 * van a delcarar varables adicionales, ni se va a implementar otra cosa que no sea el metodo
+    		 * abstracto de la interfaz funcinal Predicate.
+    		 * 
+    		 * Y se hace luz, y aparecen las EXPRESIONES LAMDA
+    		 * 
+    		 * ¿que es una expresion lambda?
+    		 * 
+    		 * Una expresion lambda hay que verla como un "metodo anonimo", por lo general se utilizan para
+    		 * implementar los metodos de la interfaces funcionales
+    		 * 
+    		 * Concretamente para el ejemplo que estamos desarollando ahora, vamos a centrarnos en el 
+    		 * metodo test
+    		 * 
+    		 * NOTA IMPORTANTE SOBRE LA LAMBDA Y LAS CLASES ANONIMAS!!!
+    		 * 
+    		 *  Tanto las clases anonimas como las expresiones lambda solamente se puede relacionar con 
+    		 *  variables locales (declaradas dentro de metodos) que sean explicitamente final o 
+    		 *  effectively final (en efecto, final)
+    		 * */
     		
+    		//final int x = 4;
+    		
+    		//effectively final implica que se le ha asignado un valor y posteriormente no
+    		//se la ha asignado otro
+    		
+    		int x = 7;
+    		
+    		personas.stream().filter(p -> {
+    			
+    			int y = 2;
+    			
+    			y += x;
+    			
+    		return p.genero().equals(Genero.MUJER);
+    	});
     }
 }
 
