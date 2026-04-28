@@ -360,6 +360,10 @@ public class App {
     		// Mostrar la lista de persona resultantes
     		
     		personas.stream().forEach(persona -> System.out.println(persona));
+    		
+    		// Como ordenar la lista de persona en orden natural inverso, es decir, lexicograficamente de la Z a la A
+    		
+    		
     }
 }
 
