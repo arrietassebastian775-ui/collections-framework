@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.time.Month;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
 import java.util.OptionalDouble;
@@ -65,7 +66,7 @@ public class App {
     	 Persona.builder()
     			.nombre("Maria")
     			.primerApellido("Garzon")
-    			.segundoApellido("Gonzales")
+    			.segundoApellido("Becerra")
     			.fechaDeNacimiento(LocalDate.of(2005, Month.DECEMBER, 14))
     			.genero(Genero.MUJER)
     			.salario(3650.30)
@@ -140,20 +141,20 @@ public class App {
     	 * eliminar o comentar el codigo del uso del iterador anterior, para tener la lista
     	 * de personas original */
     	
-    	System.out.println("---Listado resultante luego de eliminar las personas del genero hombre"
-				+ " y que cuyo nombre tengan mas de 6 caracteres---");
-    	
-    	Iterator<Persona> it = personas.iterator();
-    	
-    		while (it.hasNext()) {
-    			Persona p = it.next();
-    			
-    			if (p.genero().equals(Genero.HOMBRE) && p.nombre().length() == 6) {
-    				it.remove();
-    		
-    			}
-    		}
-    		System.out.println(personas);
+//    	System.out.println("---Listado resultante luego de eliminar las personas del genero hombre"
+//				+ " y que cuyo nombre tengan mas de 6 caracteres---");
+//    	
+//    	Iterator<Persona> it = personas.iterator();
+//    	
+//    		while (it.hasNext()) {
+//    			Persona p = it.next();
+//    			
+//    			if (p.genero().equals(Genero.HOMBRE) && p.nombre().length() == 6) {
+//    				it.remove();
+//    		
+//    			}
+//    		}
+//    		System.out.println(personas);
     		
     		//variable #2
     		/* de Iterar o recorrer una coleccion, utilizando una sentencia for mejorada
@@ -332,6 +333,33 @@ public class App {
     		List<String> listaInmutable = List.of("Jeronimo", "Duglas", "Carolina");
     		
     		
+    		/*Object Ordering (ordenamiento de objetos)
+    		 * 
+    		 * */
+    		
+    		List<String> nombres = Arrays.asList("Jeronimo", "Duglas", "Carolina");
+    		
+    		Collections.sort(nombres);
+    		
+    		System.out.println(nombres);
+    		
+    		/*
+    		 * Intentar ordenar la lista de personas
+    		 * 
+    		 * El codigo siguiente da error, porque el tipo Persona no implementa la interfaz
+    		 * comparable de Persona, a diferencia de todos los tipos de buit-in de java que si
+    		 * Implementan dicha interfaz
+    		 * 
+    		 *  A modo de ejemplo: Vamos a establecer un criterio de ordenamiento para que se
+    		 *  ordene el listado de personas, primero por el primer apellido, luego el segundo
+    		 *  y si hay dos personas con el mismo primer y segundo apellido que determine el 
+    		 *  nombre*/
+    		
+    		Collections.sort(personas);
+    		
+    		// Mostrar la lista de persona resultantes
+    		
+    		personas.stream().forEach(persona -> System.out.println(persona));
     }
 }
 
